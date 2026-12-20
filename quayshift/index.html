@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quayshift, berth planning when a ship is late</title>
+<meta name="description" content="Drag a ship and see every consequence along the quay before you commit.">
+<meta name="theme-color" content="#c3c5c0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%231d49b8'/><rect y='4' width='5' height='4' fill='%23e8b62f'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/quayshift.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<aside><a class="logo" href="#plan">Quay<br>shift</a>
+  <nav aria-label="Main"><a href="#plan">Quay plan</a><a href="#compare">Compare</a><a href="#cranes">Cranes</a><a href="#agents">Ship agents</a><a href="#shift">Shift note</a></nav>
+  <p>© Dhia Eddine Saied — All Rights Reserved</p><a class="all" href="../index.html">All ten products</a></aside>
+<main id="main">
+  <section data-view="plan" class="plan">
+    <header><h1 id="headline"></h1><div class="acts"><button id="p1">Try plan B</button><button id="p2">Try plan C</button><button id="undo" disabled>Undo</button><button id="commit" class="main">Commit this plan</button></div></header>
+    <div class="work"><div class="dock" tabindex="0" aria-label="Quay and time board, scrolls sideways on small screens"><div class="in">
+      <div class="stage" id="quay"></div>
+      <ol class="metres" id="metres" aria-hidden="true"></ol>
+      <div class="board" id="board"><div id="grid"></div><div id="ships"></div><div class="line" id="line"><button id="grip" role="slider" aria-label="Time shown on the quay" aria-valuemin="360" aria-valuemax="1800"></button></div></div></div></div>
+      <div class="side"><div id="clash" aria-live="polite"></div><div id="cost"></div><div id="ship"></div></div></div>
+  </section>
+  <section data-view="compare" class="compare" hidden><h1>Three ways out of the delay</h1><div id="plans"></div></section>
+  <section data-view="cranes" class="cranes" hidden><h1>Eight cranes, one day</h1><p class="sub">Cranes run on one rail and cannot pass each other, so they keep their order along the quay.</p><div class="scroll"><div id="crane"></div></div></section>
+  <section data-view="agents" class="agents" hidden><h1>Ask before you move anyone</h1><div id="msgs"></div></section>
+  <section data-view="shift" class="shift" hidden><h1>Shift note</h1><p class="sub">Written from the board, so it always matches the plan.</p><div id="note"></div><button id="save" class="main">Download the note</button></section>
+</main>
+<script src="../js/quayshift.js"></script>
+</body>
+</html>

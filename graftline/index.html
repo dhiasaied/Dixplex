@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graftline, the margin of a donated heart</title>
+<meta name="description" content="Organ transport planning built around the minutes left to spare.">
+<meta name="theme-color" content="#cfe5dc">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23e8404f'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/graftline.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="logo" href="#margin"><svg viewBox="0 0 40 24" width="40" height="24" aria-hidden="true"><path d="M1 12h11l4-9 6 18 4-9h13" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>Graftline</a>
+  <p class="case">Heart H 4471 <span>Porto Sul to Madrid Norte</span></p>
+  <nav aria-label="Teams"><a href="#margin">Coordinator</a><a href="#offer">Surgeon</a><a href="#courier">Courier</a><a href="#wall">Theatre wall</a><a href="#record">Record</a></nav>
+</header>
+<section class="ruler" aria-label="Journey and time left">
+  <ol id="bar"></ol>
+  <div class="now"><label for="now">Time now <output id="clock"></output></label><input id="now" type="range" min="0" max="240" step="1"></div>
+</section>
+<main id="main">
+  <section data-view="margin" class="margin">
+    <div class="big"><h1 id="verdict"></h1><p class="num"><span id="spare"></span><small>minutes to spare</small></p><p id="why"></p></div>
+    <div class="sim">
+      <h2>What could change the plan</h2>
+      <div id="risks" class="risks"></div>
+      <h2>Ways to win time back</h2>
+      <div id="fixes" class="risks"></div>
+    </div>
+    <div class="teams"><h2>Are we still on time?</h2><ul id="teams"></ul></div>
+  </section>
+  <section data-view="offer" class="offer" hidden>
+    <div class="q"><h1>Will you accept this heart for R 208?</h1><p>The time below already includes the journey, so you are judging the heart you would actually receive.</p><p class="arrive" id="arrive"></p>
+      <div id="answer" class="answer"><button data-ans="Accepted" class="yes">Accept the heart</button><button data-ans="Declined">Decline and say why</button></div>
+      <form id="reason" hidden><label for="why2">Reason for declining</label><select id="why2"><option>Size difference</option><option>Recipient has an infection</option><option>Journey leaves too little margin</option><option>Recipient cannot be reached</option></select><button class="yes">Send decision</button></form>
+      <p id="sent" class="sent" hidden></p></div>
+    <table><caption>Donor and recipient side by side</caption><thead><tr><th scope="col">Check</th><th scope="col">Donor heart</th><th scope="col">Recipient R 208</th></tr></thead><tbody>
+      <tr><th scope="row">Blood group</th><td>O positive</td><td>A positive, compatible</td></tr>
+      <tr><th scope="row">Height and weight</th><td>174 cm, 71 kg</td><td>178 cm, 76 kg</td></tr>
+      <tr><th scope="row">Age</th><td>34 years</td><td>47 years</td></tr>
+      <tr><th scope="row">Pumping function</th><td>62 percent on echo</td><td>On a support device</td></tr>
+      <tr class="look"><th scope="row">Virtual crossmatch</th><td>Two markers to review</td><td>Weak antibodies, checked 19 Dec</td></tr>
+      <tr><th scope="row">Waiting since</th><td>Recovered today</td><td>211 days, urgent list</td></tr>
+    </tbody></table>
+  </section>
+  <section data-view="courier" class="courier" hidden>
+    <div class="phone"><h1>Check the box, then take it</h1><ol id="steps"></ol><button id="hold" class="hold"><i aria-hidden="true"></i><span>Hold to confirm</span></button><p class="tip">Made for one gloved thumb. Hold for one second, so a bump never confirms anything.</p></div>
+    <figure><div class="stage" id="boxStage"></div><figcaption><label for="open">Open the box <output id="layer">Closed</output></label><input id="open" type="range" min="0" max="100" value="0"><p id="layerText"></p></figcaption></figure>
+  </section>
+  <section data-view="wall" class="wall" hidden><h1 class="sr">Theatre wall display</h1><p class="w1" id="w1"></p><p class="w2"><span id="w2"></span><small id="w2s"></small></p><dl id="w3"></dl><p class="w4">Readable from six metres. No patient names are shown on this wall.</p></section>
+  <section data-view="record" class="record" hidden><h1>One record, written as it happens</h1><p>Every change to the plan is kept with the margin it left behind.</p><button id="save" class="yes">Download the record</button><table><thead><tr><th scope="col">Time</th><th scope="col">Team</th><th scope="col">What happened</th><th scope="col">Margin</th></tr></thead><tbody id="log"></tbody></table></section>
+</main>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept with invented patients and hospitals. Not for clinical use.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/graftline.js"></script>
+</body>
+</html>

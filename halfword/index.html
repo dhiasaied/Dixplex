@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Halfword, when the word will not come</title>
+<meta name="description" content="Conversation help for adults with aphasia. Give one small clue and choose what you mean.">
+<meta name="theme-color" content="#aeb9f2">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23aeb9f2'/><path d='M4 1a3 3 0 0 0 0 6z' fill='%23131b3a'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/halfword.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="#say"><svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><path d="M19 3a17 17 0 0 0-11 30l-3 5 14-1z" fill="#131b3a"/><path d="M22 3a17 17 0 0 1 0 34" fill="none" stroke="#131b3a" stroke-width="3" stroke-dasharray="5 5"/></svg>Halfword</a>
+  <div class="words" role="group" aria-label="Labels"><button data-words="1" aria-pressed="true">Pictures and words</button><button data-words="0" aria-pressed="false">Pictures only</button></div></header>
+<main id="main">
+  <section data-view="say" class="say">
+    <div class="clues">
+      <h1>Give me one clue</h1>
+      <div class="kinds" role="group" aria-label="What is it?" id="kinds"></div>
+      <div class="house"><div class="stage" id="house"></div><div class="rooms" id="rooms" role="group" aria-label="Where is it?"></div></div>
+      <details class="abc"><summary>First letter <b id="letterNow"></b></summary><div id="abc" role="group" aria-label="First letter"></div></details>
+    </div>
+    <div class="mean"><h2 id="ask">Do you mean one of these?</h2><div id="cards"></div><div class="under"><button id="none" class="big">None of these</button><button id="clear" class="big quiet">Start again</button></div></div>
+  </section>
+  <section data-view="show" class="show" hidden><div id="card"></div></section>
+  <section data-view="phone" class="phone" hidden><div class="call"><h1>On the phone</h1><p>Tap a line. Halfword says it out loud.</p><p class="heard" id="heard" aria-live="polite"><span>Nothing said yet</span></p><button id="stop" class="big quiet">Stop the voice</button></div><div id="lines"></div></section>
+  <section data-view="family" class="family" hidden><h1>For the people who listen</h1><p class="lead">Sami points at the kitchen and says “the… the hot…”. What would you do?</p><div id="coach"></div></section>
+  <section data-view="week" class="week" hidden><h1>This week, for your therapist</h1><p class="lead">Shared only when you press the button. Nothing here is a score.</p><div class="wk"><div><h2>Clues that worked</h2><ul id="bars"></ul></div><div><h2>Words found most</h2><div id="most"></div></div></div><button id="share" class="big">Save a copy to share</button></section>
+</main>
+<nav aria-label="Main" id="tabs"></nav>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept, not a medical device.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/halfword.js"></script>
+</body>
+</html>

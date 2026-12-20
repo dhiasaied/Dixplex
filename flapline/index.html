@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flapline, dialogue that fits the mouth</title>
+<meta name="description" content="A dubbing desk where translated lines stretch along the actor's mouth, in French, Spanish and Arabic.">
+<meta name="theme-color" content="#cf9fe6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%2326071f'/><ellipse cx='4' cy='4' rx='3' ry='1.8' fill='%23f2432b'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/flapline.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="#fit">Flapline</a><nav aria-label="Main"><a href="#fit">Fit</a><a href="#booth">Booth</a><a href="#takes">Takes</a><a href="#names">Names</a><a href="#check">Check</a></nav></header>
+<main id="main">
+  <section data-view="fit" class="fit">
+    <div class="film"><div class="stage" id="head"></div><p class="sub" id="sub"></p><div class="src" role="group" aria-label="Voice shown"><button data-src="en" aria-pressed="false">Original</button><button data-src="dub" aria-pressed="true">Dub</button></div></div>
+    <div class="lines"><div class="pickers"><div role="group" aria-label="Line" id="pickLine"></div><div role="group" aria-label="Language" id="pickLang"></div></div><h1 id="orig"></h1><div id="alts"></div>
+      <label for="own">Or write your own</label><input id="own" autocomplete="off"></div>
+    <div class="band" id="band"><div class="rows"><div class="row mouth" id="mouth"></div><div class="row en" id="rowEn"></div><div class="row dub" id="rowDub"></div><i id="head2"></i></div><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Position in the line"></div>
+    <div class="say"><button id="play" class="big">Play the mouth</button><div id="verdict" role="status"></div></div>
+  </section>
+  <section data-view="booth" class="booth" hidden><h1 class="sr">Booth prompter</h1><p class="lamp" id="lamp">Ready</p><div class="strip" id="prompt"></div><div class="bb"><button id="go" class="big">Start</button><p>The yellow bar never moves. The words come to it, as wide as they are long.</p></div></section>
+  <section data-view="takes" class="takes" hidden><h1>Choose the take, not the loudest one</h1><div id="takeList"></div></section>
+  <section data-view="names" class="names" hidden><h1>Everyone says it the same way</h1><table><thead><tr><th scope="col">Name</th><th scope="col">Français</th><th scope="col">Español</th><th scope="col">العربية</th><th scope="col">Why</th></tr></thead><tbody id="nm"></tbody></table></section>
+  <section data-view="check" class="check" hidden><h1 id="ckH"></h1><div id="ck"></div><button id="srt" class="big">Download the subtitles</button></section>
+</main>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept with an invented film.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/flapline.js"></script>
+</body>
+</html>

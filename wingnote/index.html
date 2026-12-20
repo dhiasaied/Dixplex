@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wingnote, the shift handover on the aircraft</title>
+<meta name="description" content="Unfinished aircraft work, pinned where it is and repeated back before anyone takes it over.">
+<meta name="theme-color" content="#bccb74">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23c4161c'/><circle cx='4' cy='2' r='1' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/wingnote.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="#aircraft">WINGNOTE</a><dl><div><dt>Aircraft</dt><dd>TS WNA</dd></div><div><dt>Bay</dt><dd>3</dd></div><div><dt>Leaves at</dt><dd>06:40</dd></div></dl><nav aria-label="Sections"><a href="#aircraft">Aircraft</a><a href="#stop">Stop a job</a><a href="#handover">Handover</a><a href="#board">Hangar board</a></nav></header>
+<main id="main">
+  <section data-view="aircraft" class="air">
+    <div class="stage" id="plane"></div>
+    <div class="panel"><h1 id="count"></h1><div class="zones" role="group" aria-label="Show work in" id="zones"></div></div>
+    <ul class="tags" id="tags" aria-label="Open work"></ul>
+    <article id="detail" aria-live="polite"></article>
+  </section>
+  <section data-view="stop" class="stopv" hidden>
+    <form id="stopForm"><h1>Stopped here</h1><p>Fill this in before you put the tools down. It takes about a minute.</p>
+      <fieldset><legend>Where on the aircraft</legend><div class="where" id="where"></div></fieldset>
+      <label for="did">What is done</label><textarea id="did" rows="2" required>Oil filter changed, cover back on and finger tight.</textarea>
+      <label for="todo">What is not done</label><textarea id="todo" rows="2" required>Torque the cover, then a leak check.</textarea>
+      <label for="dont">What nobody may touch</label><input id="dont" value="Right engine start switch, tagged off">
+      <div class="voice"><button type="button" id="rec" aria-pressed="false">Record a voice note</button><svg id="wave" viewBox="0 0 300 50" preserveAspectRatio="none" aria-hidden="true"></svg><output id="recTime">0:00</output></div>
+      <button class="go">Hang the tag</button></form>
+    <aside><div class="bigtag" id="preview"></div></aside>
+  </section>
+  <section data-view="handover" class="hand" hidden>
+    <div class="people"><div><b>Leaving</b><p>Nour Trabelsi</p><span>Night shift, ends 05:30</span></div><div><b>Arriving</b><p>Jonas Weber</p><span>Morning shift</span></div></div>
+    <h1 id="q"></h1><div id="say"></div>
+  </section>
+  <section data-view="board" class="board" hidden><h1>Bay 3 leaves at 06:40</h1><div id="boardRows"></div></section>
+</main>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept with an invented aircraft and crew.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/wingnote.js"></script>
+</body>
+</html>

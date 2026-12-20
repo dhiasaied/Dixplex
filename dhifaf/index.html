@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dhifaf, a design system with two shores</title>
+<meta name="description" content="A design system where Arabic and Latin interfaces are drawn as equals.">
+<meta name="theme-color" content="#d9d6c9">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='4' height='8' fill='%23d9d6c9'/><rect x='4' width='4' height='8' fill='%238a2a1a'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/dhifaf.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav class="spine" aria-label="Sections">
+  <a class="mark" href="#shores" aria-label="Dhifaf, start"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M21 4v40H8C8 30 21 26 21 4ZM27 4v40h13C40 30 27 26 27 4Z" fill="currentColor"/></svg></a>
+  <a href="#shores"><span>Shores</span><span lang="ar">الضفتان</span></a>
+  <a href="#mirror"><span>Mirror</span><span lang="ar">الانعكاس</span></a>
+  <a href="#parts"><span>Parts</span><span lang="ar">المكوّنات</span></a>
+  <a href="#mixed"><span>Mixed</span><span lang="ar">النص المختلط</span></a>
+  <a href="#service"><span>In use</span><span lang="ar">في الواقع</span></a>
+</nav>
+<main id="main">
+  <section data-view="shores" class="split">
+    <div class="side l">
+      <h1>One system.<br>Neither side comes second.</h1>
+      <p class="lead">Dhifaf means “the two banks of a river”. Every part is drawn for Arabic and Latin at the same moment, so switching language never means repairing a layout.</p>
+      <div data-demo="en"></div>
+    </div>
+    <div class="side r" lang="ar" dir="rtl">
+      <h2 class="h1">نظام واحد.<br>لا ضفة تأتي ثانيًا.</h2>
+      <p class="lead">ضفاف تعني جانبي النهر. يُرسم كل مكوّن بالعربية واللاتينية في اللحظة نفسها، فلا يعني تغيير اللغة إصلاح التصميم من جديد.</p>
+      <div data-demo="ar"></div>
+    </div>
+    <div class="bridge" role="group" aria-label="Settings shared by both shores"><span>Numerals</span><button data-num="latn" aria-pressed="true">1 2 3</button><button data-num="arab" aria-pressed="false">١ ٢ ٣</button><span>Size</span><button data-size="1" aria-pressed="true">Regular</button><button data-size="1.16" aria-pressed="false">Large</button></div>
+  </section>
+  <section data-view="mirror" class="mirror" hidden>
+    <div class="stage" id="tiles"></div>
+    <div class="side l"><h1>What turns, and what never does</h1><p class="lead">Anything that points along the line of reading turns with it. Anything that copies the real world stays as it is.</p><button id="cross" class="btn" aria-pressed="false">Cross to the Arabic shore</button></div>
+    <div class="side r"><div id="rule" aria-live="polite"></div><ul id="rules"></ul></div>
+  </section>
+  <section data-view="parts" class="parts" hidden><h1 class="sr">Parts</h1><div id="rows"></div></section>
+  <section data-view="mixed" class="split mixed" hidden>
+    <div class="side l"><h1>Type both scripts. See what breaks.</h1><p class="lead">A phone number or a Latin name can scramble an Arabic sentence. Try it without help, then with the Dhifaf text wrapper.</p>
+      <label for="txt">Your sentence</label><textarea id="txt" rows="3" dir="auto"></textarea><div class="chips" id="samples"></div>
+      <h2>How each piece is treated</h2><ol id="runs"></ol></div>
+    <div class="side r"><h2>Without help</h2><p class="out" id="raw"></p><p class="note" id="rawNote"></p><h2>With Dhifaf</h2><p class="out" id="safe" lang="ar"></p><p class="note">Each number, name or code is kept as one piece, and the sentence keeps its own direction.</p></div>
+  </section>
+  <section data-view="service" class="split service" hidden>
+    <div class="side l"><h1>A harbour permit in three languages</h1><p class="lead">One set of components and one set of words. The boat owner changes language halfway and keeps every answer.</p><div class="langs" role="group" aria-label="Language"><button data-lang="ar" aria-pressed="true" lang="ar">العربية</button><button data-lang="fr" aria-pressed="false" lang="fr">Français</button><button data-lang="en" aria-pressed="false">English</button></div><dl id="facts"></dl></div>
+    <div class="side r"><div class="device"><div id="app"></div></div></div>
+  </section>
+</main>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/dhifaf.js"></script>
+</body>
+</html>

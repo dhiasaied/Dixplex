@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Noonmark, when and where a video was filmed</title>
+<meta name="description" content="A footage verification desk that turns shadows and skylines into an argument anyone can follow.">
+<meta name="theme-color" content="#e5e5de">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23cfee2f'/><path d='M3 1h1v6h4v1H3z'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/noonmark.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="logo" href="#frame"><svg viewBox="0 0 34 34" width="34" height="34" aria-hidden="true"><path d="M9 3h5v22H9z"/><path d="M11 25h22v5H11z" fill="#cfee2f" stroke="#131311" stroke-width="1.5"/></svg>Noonmark</a>
+  <nav aria-label="Main">The clip shows <a href="#frame">a square</a>. Its <a href="#shadow">shadow</a> says when, the <a href="#skyline">skyline</a> says where. We <a href="#argue">argue</a>, then we <a href="#report">publish</a>.</nav></header>
+<main id="main">
+  <div class="desk" id="desk">
+    <figure><div class="stage" id="scene"></div><div class="marks" id="marks"></div><figcaption><span>Clip 0318, posted 20 March 2026 with the words “this morning”</span><button id="out" aria-pressed="false">Step out of the frame</button></figcaption></figure>
+    <section data-view="frame" class="panel"><h1>Look before you search</h1><p>Mark what cannot be faked easily. Choose a mark to see why it matters.</p><ul id="clues"></ul></section>
+    <section data-view="shadow" class="panel" hidden><h1>Move the sun until the shadows agree</h1><p>The yellow shape is the shadow the column would cast in Lisbon at the date and time you choose.</p>
+      <label for="day">Date <output id="dayO"></output></label><input type="range" id="day" min="1" max="365">
+      <label for="hour">Local time <output id="hourO"></output></label><input type="range" id="hour" min="480" max="1140" step="5">
+      <div id="match" role="status"></div><div class="jump"><button id="claim">Try the claimed date</button><button id="fit">Find the best time for this date</button></div></section>
+  </div>
+  <div class="strip" id="strip" role="group" aria-label="Frames from the clip"></div>
+  <section data-view="skyline" class="sky" hidden><div><h1>Slide the roofline over each square</h1><p>The yellow line was traced from the clip. Only one square should hold it without gaps.</p></div><div id="cands" role="group" aria-label="Candidate squares"></div><figure class="line"><svg id="sk" viewBox="0 0 1200 420" role="img"></svg></figure><div class="slide"><label for="off">Move the traced line <output id="offO"></output></label><input type="range" id="off" min="0" max="600" step="5"><p id="skT" role="status"></p></div></section>
+  <section data-view="argue" class="argue" hidden><h1 id="verdict"></h1><p class="lead">Untick a piece of evidence to see whether the conclusion still stands without it.</p><div class="cols"><div><h2>What we have</h2><ul id="ev"></ul></div><div><h2>Where we disagree</h2><div id="dis"></div></div></div></section>
+  <section data-view="report" class="report" hidden><article id="art"></article></section>
+</main>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept. The clip, the square and the people are invented, the sun is not.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/noonmark.js"></script>
+</body>
+</html>

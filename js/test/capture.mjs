@@ -1,0 +1,33 @@
+// Saves full page pictures of every product: npm run capture --prefix JSON -- outDir [product…]
+import { createRequire } from 'node:module';
+import { mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+const { chromium } = createRequire(new URL('../../JSON/package.json', import.meta.url))('playwright-core');
+const root = new URL('../../', import.meta.url), [out = 'captures', ...only] = process.argv.slice(2);
+// product: [file name, view, script run in the page before the picture]
+const S = {
+  Graftline: [['Coordinator Dashboard', 'margin'], ['Delay Scenario', 'margin', `document.querySelectorAll('[data-mod]')[1].click()`], ['Surgeon Decision', 'offer'], ['Courier 3D Transport Box Open', 'courier', `set('open',100)`], ['Courier 3D Transport Box Closed', 'courier', `set('open',0)`], ['Theatre Wall', 'wall'], ['Journey Record', 'record'], ['Mobile Courier', 'courier', `set('open',70)`, 1]],
+  Dhifaf: [['Two Shores Overview', 'shores'], ['3D Tile Mirror Latin', 'mirror'], ['3D Tile Mirror Arabic', 'mirror', `tap('#cross')`], ['Component Library', 'parts'], ['Mixed Script Lab', 'mixed'], ['Harbour Permit Arabic', 'service', `tap('[data-lang=ar]')`], ['Harbour Permit English', 'service', `tap('[data-lang=en]')`], ['Mobile 3D Mirror', 'mirror', '', 1]],
+  Halfword: [['Find a Word 3D House', 'say'], ['Another Room Selected', 'say', `document.querySelectorAll('[data-room]')[2].click()`], ['Show a Word', 'show'], ['Phone Mode', 'phone', `tap('[data-line]')`], ['Family Coach', 'family', `tap('[data-coach]')`], ['Week for the Therapist', 'week'], ['Mobile Find a Word', 'say', '', 1]],
+  Wingnote: [['3D Aircraft Overview', 'aircraft'], ['3D Aircraft Job Detail', 'aircraft', `document.querySelectorAll('[data-job]')[1].click()`], ['Stop a Job', 'stop'], ['Shift Handover', 'handover'], ['Hangar Board', 'board'], ['Mobile Aircraft', 'aircraft', '', 1]],
+  Quayshift: [['Quay Plan 3D With Clashes', 'plan'], ['Quay Plan 3D Solved', 'plan', `tap('#p1')`], ['Compare Plans', 'compare'], ['Crane Schedule', 'cranes', `tap('#p1')`], ['Ship Agents', 'agents', `tap('#p1')`], ['Shift Note', 'shift', `tap('#p1')`], ['Mobile Quay Plan', 'plan', '', 1]],
+  Noonmark: [['Clip Evidence 3D Square', 'frame'], ['Shadow Tool Claimed Date', 'shadow', `tap('#claim')`], ['Shadow Tool Match', 'shadow', `set('day',287);set('hour',910)`], ['Shadow Tool Outside the Frame', 'shadow', `set('day',287);set('hour',910);tap('#out')`], ['Skyline Match', 'skyline', `tap('[data-cand]');set('off',240)`], ['Evidence Board', 'argue'], ['Published Report', 'report'], ['Mobile Shadow Tool', 'shadow', `set('day',287);set('hour',910)`, 1]],
+  Underfoot: [['Station Walk 3D', 'walk'], ['Station Walk Arrival', 'walk', `for(let i=0;i<4;i++)tap('#next')`], ['Pulse Language', 'pulses', `tap('[data-p=left]')`], ['Ask for Help', 'help'], ['Help on the Way', 'help', `tap('[data-help]')`], ['Staff View', 'staff', `tap('[data-help]')`], ['Mobile Station Walk', 'walk', '', 1]],
+  Flapline: [['Fit Editor 3D Face French', 'fit'], ['Fit Editor Arabic', 'fit', `tap('[data-lang=ar]')`], ['Fit Editor Spanish Closed Lips', 'fit', `tap('[data-lang=es]');set('seek',805)`], ['Booth Prompter', 'booth'], ['Takes', 'takes'], ['Name Glossary', 'names'], ['Delivery Check', 'check'], ['Mobile Fit Editor', 'fit', '', 1]],
+  Markwell: [['Welcome', 'start'], ['Mayor Question', 'mayor', `V()`], ['Council Question Full', 'council', `V();tap('input[name=council][value="5"]')`], ['Spanish Dark Paper', 'baths', `tap('[data-lang=es]');tap('#dark')`], ['Review Answers', 'check', `V();location.hash='mayor';setTimeout(()=>location.hash='check',60)`], ['3D Paper Ballot Check', 'paper', `V();tap('input[name=baths][value="0"]');for(const i of [0,1,2])tap('[data-j="'+i+',1"]')`], ['3D Paper Practice Error Found', 'paper', `tap('#trick');tap('[data-j="1,0"]')`], ['Poll Worker Help', 'help', `tap('[data-ask]')`], ['Mobile Council Question', 'council', `V()`, 1]],
+  Whumpf: [['Morning Plan 3D Terrain', 'plan'], ['High Danger Reroute', 'plan', `tap('[data-lev="4"]');set('tod',900)`], ['Field Observations', 'field', `tap('[data-ob=whumpf]');for(let i=0;i<13;i++)tap('#tap')`], ['Team Vote', 'vote'], ['Team Vote Turn Around', 'vote', `tap('[data-v="0"]');tap('[data-v="1"]');tap('[data-v="1"]');tap('[data-v="1"]')`], ['Pocket Route Card', 'card'], ['Evening Debrief', 'evening', `tap('[data-a="rule,0"]');tap('[data-a="quiet,1"]');tap('[data-a="again,1"]')`], ['Mobile Morning Plan', 'plan', '', 1]]
+};
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist'] });
+const jobs = Object.entries(S).filter(([n]) => !only.length || only.includes(n)).flatMap(([n, l]) => { mkdirSync(resolve(out, n), { recursive: true }); return l.map((x, i) => [n, i + 1, ...x]); });
+const run = async () => { for (let j; j = jobs.shift();) {
+  const [n, i, title, view, js, phone] = j, file = `${n}_${String(i).padStart(2, '0')}_${title.replace(/ /g, '_')}.png`;
+  const p = await b.newPage({ viewport: phone ? { width: 390, height: 844 } : { width: 1600, height: 1000 }, deviceScaleFactor: phone ? 3 : 2.4 });
+  p.on('console', m => ['error', 'warning'].includes(m.type()) && !/GPU stall/.test(m.text()) && console.log(file, m.text().slice(0, 200))); p.on('pageerror', e => console.log(file, e.message));
+  await p.goto(new URL(`${n.toLowerCase()}/index.html#${view}`, root).href); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(900);
+  await p.evaluate(() => { window.set = (id, v) => { const e = document.getElementById(id); e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); }; window.tap = q => document.querySelector(q).click(); window.V = () => ['input[name=mayor][value="1"]', 'input[name=council][value="0"]', 'input[name=council][value="2"]', 'input[name=council][value="4"]'].forEach(tap); });
+  if (js) { await p.evaluate(js); await p.waitForTimeout(1300); }
+  // Bars that float over the window are laid on the full page, so they sit where they belong in a long picture.
+  await p.evaluate(() => { document.activeElement?.blur(); document.body.style.position = 'relative'; if (innerWidth > 800) document.body.style.minHeight = '100vh'; document.querySelectorAll('body *').forEach(e => { if (getComputedStyle(e).position === 'fixed') { const full = e.getBoundingClientRect().height >= innerHeight * .95; e.style.position = 'absolute'; if (full) e.style.height = document.documentElement.scrollHeight + 'px'; } }); scrollTo(0, 0); });
+  await p.mouse.move(0, 0); await p.waitForTimeout(250); await p.screenshot({ path: resolve(out, n, file), fullPage: true }); await p.close();
+} };
+await Promise.all([run(), run(), run(), run()]); await b.close();

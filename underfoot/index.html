@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Underfoot, find your platform without looking</title>
+<meta name="description" content="Station navigation for blind and low vision travellers, led by touch, sound and floor texture.">
+<meta name="theme-color" content="#1b2bd6">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%231b2bd6'/><circle cx='2.5' cy='2.5' r='1.2' fill='%23fff0a0'/><circle cx='5.5' cy='2.5' r='1.2' fill='%23fff0a0'/><circle cx='2.5' cy='5.5' r='1.2' fill='%23fff0a0'/><circle cx='5.5' cy='5.5' r='1.2' fill='%23fff0a0'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/underfoot.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<nav aria-label="Main, one section in each corner"><a href="#walk">Walk</a><a href="#pulses">Pulses</a><a href="#help">Help</a><a href="#staff">Staff</a></nav>
+<main id="main">
+  <section data-view="walk" class="walk">
+    <div class="stage" id="station"></div>
+    <div class="now"><p class="where" id="where"></p><h1 id="do"></h1><dl id="senses"></dl></div>
+    <div class="ctl"><button id="back">Back</button><button id="me">Where am I?</button><button id="next" class="go">Next step</button></div>
+    <figure class="score"><div id="score"></div><figcaption><span id="scoreT"></span><button id="play">Play and feel it</button></figcaption></figure>
+  </section>
+  <section data-view="pulses" class="pulses" hidden><h1>Six pulses are the whole language</h1><p class="lead">Each one feels different through a coat pocket. Learn them once, then test yourself.</p><div id="words"></div><div class="quiz"><h2>Which one was that?</h2><button id="ask" class="go">Send me a pulse</button><div id="opts"></div><p id="res" role="status"></p></div></section>
+  <section data-view="help" class="help" hidden><h1 id="helpH">What would help?</h1><div id="helpB"></div></section>
+  <section data-view="staff" class="staff" hidden><h1>Meet them where they are</h1><div class="sc"><div id="queue"></div><div class="how"><h2>When you arrive</h2><ol><li>Say their name, then yours.</li><li>Ask “Would you like my arm?” and wait.</li><li>Offer your elbow. Never push or pull.</li><li>Say “escalator down” before the first step.</li><li>Say when you are leaving.</li></ol></div></div></section>
+</main>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept, the station is invented.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/underfoot.js"></script>
+</body>
+</html>

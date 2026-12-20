@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Markwell, a ballot everyone can mark alone</title>
+<meta name="description" content="An accessible voting station that asks one question at a time and lets the voter check the printed paper.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23fff'/><ellipse cx='4' cy='4' rx='3.4' ry='2.2' fill='%235b2be0'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/markwell.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><p class="logo"><svg viewBox="0 0 52 32" width="52" height="32" aria-hidden="true"><ellipse cx="26" cy="16" rx="25" ry="15"/></svg>Markwell</p>
+  <div class="comfort" id="comfort" role="group" aria-label="Comfort settings">
+    <div role="group" aria-label="Language"><button data-lang="en">English</button><button data-lang="ez">Easy words</button><button data-lang="es" lang="es">Español</button></div>
+    <div role="group" aria-label="Text size"><button data-size="100" aria-label="Normal text">A</button><button data-size="115" aria-label="Large text">A</button><button data-size="132" aria-label="Largest text">A</button></div>
+    <button id="dark" aria-pressed="false"></button><button id="read"></button>
+  </div></header>
+<div class="book">
+  <main id="main">
+    <section data-view="start" class="start"><h1 data-t="hi"></h1><p class="big" data-t="hi2"></p><a class="go" href="#mayor" data-t="begin"></a><ul class="prom"><li data-t="p1"></li><li data-t="p2"></li><li data-t="p3"></li></ul></section>
+    <section data-view="mayor" class="q" hidden></section>
+    <section data-view="council" class="q" hidden></section>
+    <section data-view="baths" class="q" hidden></section>
+    <section data-view="check" class="check" hidden></section>
+    <section data-view="paper" class="paper" hidden><div class="stage" id="sheet"></div><div class="cmp"><h1 data-t="pap"></h1><p data-t="pap2"></p><div id="cmp"></div><div id="castBox"></div><button id="trick" class="txt"></button></div></section>
+    <section data-view="help" class="help" hidden><div><h1 data-t="help"></h1><p class="big" data-t="help2"></p><div id="asks"></div></div><aside><h2 data-t="seen"></h2><div id="worker"></div></aside></section>
+  </main>
+  <nav aria-label="Pages of the ballot" id="tabs"></nav>
+</div>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept. The town, the people and the question are invented. Nothing is stored or sent.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/markwell.js"></script>
+</body>
+</html>

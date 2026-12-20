@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whumpf, decide before the mountain does</title>
+<meta name="description" content="A decision partner for avalanche guides, from the morning plan to the evening debrief.">
+<meta name="theme-color" content="#f5f8f8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'><rect width='8' height='8' fill='%23213038'/><path d='M0 7 4 1l4 6H4.6l-.9-2-.8 2z' fill='%23fff'/></svg>">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/whumpf.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><p class="logo">Whumpf</p>
+  <nav aria-label="The day, along the route"><svg id="prof" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <a href="#plan" style="--x:7%;--y:74%"><b>07:10</b>Plan</a><a href="#field" style="--x:29%;--y:51%"><b>09:40</b>Field</a><a href="#vote" style="--x:53%;--y:20%"><b>11:20</b>Vote</a><a href="#card" style="--x:72%;--y:46%"><b>12:05</b>Card</a><a href="#evening" style="--x:90%;--y:74%"><b>17:00</b>Evening</a></nav></header>
+<main id="main">
+  <section data-view="plan" class="plan"><div class="stage" id="map"></div>
+    <div class="top"><h1 id="planH"></h1><p id="planP" role="status"></p></div>
+    <div class="side"><fieldset><legend>Danger today, from the bulletin</legend><div class="lev" id="lev"></div><p id="levT"></p></fieldset>
+      <label for="max">Keep the route under <output id="maxO"></output></label><input type="range" id="max" min="27" max="45">
+      <label for="tod">Sun at <output id="todO"></output></label><input type="range" id="tod" min="450" max="960" step="15"><dl id="facts"></dl></div>
+    <ul class="key" aria-label="Slope angle"><li style="--c:#fbd3ab">30° to 34°</li><li style="--c:#f58a2c">35° to 39°</li><li style="--c:#a63c00">40° and over</li></ul></section>
+  <section data-view="field" class="field" hidden><div class="obs"><h1>What did the snow tell you?</h1><p class="lead">Tap what you saw, heard or felt. Gloves on is fine.</p><div id="tiles"></div></div><div class="rules"><h2>What we agreed this morning</h2><ul id="rules"></ul><div class="pit"><h2>Column test</h2><svg id="pit" viewBox="0 0 420 300" role="img" aria-label="Snow column with its layers"></svg><p id="pitT" role="status"></p><button id="tap">Tap the shovel</button><button id="again" class="sm">New column</button></div></div></section>
+  <section data-view="vote" class="vote" hidden><h1 id="voteH"></h1><p class="lead" id="voteP"></p><div id="votes"></div></section>
+  <section data-view="card" class="cardv" hidden><article id="card"></article><div class="cardb"><h1>Put it in your pocket</h1><p>Paper does not freeze. Print it before you leave the hut, the page turns to plain black and white.</p><button id="print" class="big">Print the card</button></div></section>
+  <section data-view="evening" class="eve" hidden><h1>Were we good, or were we lucky?</h1><p class="lead">A quiet day can hide a poor decision. Answer before you look at the photos.</p><figure><svg id="day" viewBox="0 0 1200 330" role="img" aria-label="Planned and walked height through the day"></svg></figure><div id="ask"></div><p id="lesson" role="status"></p></section>
+</main>
+<footer><p>© Dhia Eddine Saied — All Rights Reserved</p><p>Design concept on an invented mountain. Not for use in real terrain.</p><a href="../index.html">All ten products</a></footer>
+<script src="../js/whumpf.js"></script>
+</body>
+</html>
